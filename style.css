@@ -7,11 +7,13 @@ html {
     scroll-behavior: smooth;
 }
 
+/* base */
 body {
     font-family: Georgia, 'Times New Roman', Times, serif;
     background-color: #333;
     color: whitesmoke;
     padding-bottom: 50px;
+    
 }
 
 button {
@@ -39,6 +41,7 @@ h3 {
 }
 
 
+
 section p,
 section li {
     font-family: 'Menlo', 'Courier New', monospace;
@@ -54,10 +57,10 @@ section li {
 }
 
 .highlight {
-    color: #f39bd1;
+    color: #fbbce3;
 }
 
-/* top nav */
+/* top nav bar */
 .nav {
     position: absolute;
     top: 0;
@@ -78,6 +81,7 @@ section li {
     padding: 8px 16px;
     display: inline-block;
     text-decoration: none;
+    transition: all 0.4s ease;
 }
 
 .nav #contact-list {
@@ -93,8 +97,12 @@ section li {
     display: inline-block;
     padding: 6px 0;
     cursor: pointer;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: 0.6s ease;
 }
+
+
 
 /* split screen */
 .split-container {
@@ -117,7 +125,7 @@ section li {
 }
 
 .left h1 {
-    margin-bottom: 0;     /* keeps the name vertically centered */
+    margin-bottom: 0;     /* keeps name vertically centered */
 }
 
 .side ul {
@@ -139,11 +147,10 @@ section li {
 .side a:focus-visible {
     transform: scale(1.08);
     text-shadow:
-        0 0 10px #fbbce3,
-        0 0 20px #fbbce3,
-        0 0 30px #fbbce3;
+        0 0 10px #f085c7,
+        0 0 20px #f085c7,
+        0 0 30px #f085c7;
 }
-
 
 /* animations */
 @keyframes floatInLeft {
@@ -166,7 +173,7 @@ section li {
     animation: floatInRight 1.5s ease-out forwards;
 }
 
-/* scroll reveal (class added by script.js) */
+/* scroll reveal */
 .reveal {
     opacity: 0;
     transform: translateY(30px);
@@ -178,7 +185,7 @@ section li {
     transform: translateY(0);
 }
 
-/* ---------- sections ---------- */
+/* sections */
 section {
     max-width: 800px;
     margin: 0 auto;
@@ -198,12 +205,12 @@ section {
 #resume-button:hover,
 #resume-button:focus-visible {
     text-shadow:
-        0 0 10px #fbbce3,
-        0 0 20px #fbbce3,
-        0 0 30px #fbbce3;
+        0 0 10px #f085c7,
+        0 0 20px #f085c7,
+        0 0 30px #f085c7;
 }
 
-/* ---------- projects ---------- */
+/* projects */
 .project-list {
     list-style: none;
     padding: 0;
@@ -238,6 +245,8 @@ section {
         min-height: 50vh;
     }
 }
+
+
 
 /* reduced motion */
 @media (prefers-reduced-motion: reduce) {
