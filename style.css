@@ -1,0 +1,240 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- base ---------- */
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-color: #1F1F1F;
+    color: whitesmoke;
+    padding-bottom: 50px;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+p, li {
+    font-family: 'Menlo', 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+/* split screen */
+.split-container {
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;   /* prevents sideways scrollbar during slide-in */
+}
+
+.left,
+.right {
+    flex: 1;
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.left h1 {
+    margin-bottom: 0;     /* keeps the name vertically centered */
+}
+
+.side ul {
+    list-style: none;
+    padding: 0;
+}
+
+.side a {
+    display: inline-block;
+    color: #fff;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 2rem;
+    text-decoration: none;
+    padding: 10px 0;
+    transition: transform 0.6s ease, text-shadow 0.6s ease;
+}
+
+.side a:hover,
+.side a:focus-visible {
+    transform: scale(1.08);
+    text-shadow:
+        0 0 10px #fbbce3,
+        0 0 20px #fbbce3,
+        0 0 30px #fbbce3;
+}
+
+/* animations */
+@keyframes floatInLeft {
+    from { opacity: 0; transform: translateX(-100px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in-left {
+    opacity: 0;
+    animation: floatInLeft 1.5s ease-out forwards;
+}
+
+@keyframes floatInRight {
+    from { opacity: 0; transform: translateX(100px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in-right {
+    opacity: 0;
+    animation: floatInRight 1.5s ease-out forwards;
+}
+
+
+
+
+
+/* scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+
+
+
+
+/* sections */
+section {
+    max-width:800px ;
+    margin: 0 auto;
+    padding: 5vh 24px;
+    scroll-margin-top: 40px;
+}
+
+/* glow effect */
+.glow-text {
+    color: #fff;
+    transition: 0.8s ease;
+    cursor: pointer;
+}
+
+.glow-text:hover,
+.glow-text:focus-visible,
+#resume-button:hover,
+#resume-button:focus-visible {
+    text-shadow:
+        0 0 10px #fbbce3,
+        0 0 20px #fbbce3,
+        0 0 30px #fbbce3;
+}
+
+
+/*resume section*/
+.resume-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+#resume-button {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-family: 'Menlo', 'Courier New', monospace;
+    color: whitesmoke;
+    padding: 12px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    transition: all 0.4s ease;
+}
+
+/* project */
+.project-list {
+    list-style: none;
+    padding: 0;
+}
+
+.project-link {
+    font-family: 'Menlo', 'Courier New', monospace;
+    font-size: 1.1rem;
+    display: inline-block;
+    padding: 6px 0;
+    text-decoration: none;
+}
+
+/* contact */
+.contact-list {
+    list-style: none;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    padding: 0;
+    font-size: large;
+}
+
+.contact-link {
+    color: whitesmoke;
+    font-size: 1.1rem;
+    font-family: 'Menlo', 'Courier New', monospace;
+    display: inline-block;
+    padding: 6px 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.6s ease;   /* fades the glow in smoothly */
+}
+
+
+
+/*mobile view*/
+@media (max-width: 700px) {
+    .split-container {
+        flex-direction: column;
+    }
+
+    .left,
+    .right {
+        min-height: 50vh;
+    }
+}
+
+/*reduce motion*/
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .fade-in-left,
+    .fade-in-right {
+        animation: none;
+        opacity: 1;
+    }
+}
