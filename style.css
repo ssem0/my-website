@@ -7,10 +7,9 @@ html {
     scroll-behavior: smooth;
 }
 
-/* ---------- base ---------- */
 body {
     font-family: Georgia, 'Times New Roman', Times, serif;
-    background-color: #1F1F1F;
+    background-color: #333;
     color: whitesmoke;
     padding-bottom: 50px;
 }
@@ -24,20 +23,77 @@ button {
 
 h1 {
     font-size: 50px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     color: #fff;
 }
 
 h2 {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     color: #fff;
 }
 
-p, li {
+h3 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+
+section p,
+section li {
     font-family: 'Menlo', 'Courier New', monospace;
-    font-size: 1rem;
+    font-size: 20px;
     line-height: 1.6;
     color: #ccc;
+    margin-bottom: 25px;
+}
+
+#education p,
+#education li {
+    margin-bottom: 10px;
+}
+
+.highlight {
+    color: #f39bd1;
+}
+
+/* top nav */
+.nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    z-index: 10;
+    font-size: 1rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.nav #resume-button {
+    font: inherit;
+    color: whitesmoke;
+    padding: 8px 16px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.nav #contact-list {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+    padding: 0;
+}
+
+.contact-link {
+    font: inherit;
+    color: whitesmoke;
+    display: inline-block;
+    padding: 6px 0;
+    cursor: pointer;
+    text-decoration: none;
 }
 
 /* split screen */
@@ -88,6 +144,7 @@ p, li {
         0 0 30px #fbbce3;
 }
 
+
 /* animations */
 @keyframes floatInLeft {
     from { opacity: 0; transform: translateX(-100px); }
@@ -109,11 +166,7 @@ p, li {
     animation: floatInRight 1.5s ease-out forwards;
 }
 
-
-
-
-
-/* scroll */
+/* scroll reveal (class added by script.js) */
 .reveal {
     opacity: 0;
     transform: translateY(30px);
@@ -125,16 +178,9 @@ p, li {
     transform: translateY(0);
 }
 
-
-
-
-
-
-
-
-/* sections */
+/* ---------- sections ---------- */
 section {
-    max-width:800px ;
+    max-width: 800px;
     margin: 0 auto;
     padding: 5vh 24px;
     scroll-margin-top: 40px;
@@ -157,26 +203,7 @@ section {
         0 0 30px #fbbce3;
 }
 
-
-/*resume section*/
-.resume-container {
-    text-align: center;
-    margin-top: 40px;
-}
-
-#resume-button {
-    display: inline-block;
-    text-decoration: none;
-    font-size: 1.2rem;
-    font-family: 'Menlo', 'Courier New', monospace;
-    color: whitesmoke;
-    padding: 12px 24px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 4px;
-    transition: all 0.4s ease;
-}
-
-/* project */
+/* ---------- projects ---------- */
 .project-list {
     list-style: none;
     padding: 0;
@@ -190,32 +217,18 @@ section {
     text-decoration: none;
 }
 
-/* contact */
-.contact-list {
-    list-style: none;
-    text-align: center;
-    display: flex;
-    flex-direction: row;
-    gap: 24px;
-    padding: 0;
-    font-size: large;
-}
-
-.contact-link {
-    color: whitesmoke;
-    font-size: 1.1rem;
-    font-family: 'Menlo', 'Courier New', monospace;
-    display: inline-block;
-    padding: 6px 0;
-    cursor: pointer;
-    text-decoration: none;
-    transition: 0.6s ease;   /* fades the glow in smoothly */
-}
-
-
-
-/*mobile view*/
+/* mobile */
 @media (max-width: 700px) {
+    .nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    .nav #contact-list {
+        gap: 14px;
+    }
+
     .split-container {
         flex-direction: column;
     }
@@ -226,7 +239,7 @@ section {
     }
 }
 
-/*reduce motion*/
+/* reduced motion */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
