@@ -77,11 +77,11 @@ section li {
 
 .nav #resume-button {
     font: inherit;
-    color: whitesmoke;
+    color: #ea95bf;
     padding: 8px 16px;
     display: inline-block;
     text-decoration: none;
-    transition: all 0.4s ease;
+    
 }
 
 .nav #contact-list {
@@ -101,6 +101,34 @@ section li {
     text-underline-offset: 4px;
     transition: 0.6s ease;
 }
+
+
+
+
+
+.github-link {
+  color: #ea95bf;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.github-link:hover {
+  color: #da498a;
+  transform: scale(1.08);
+}
+
+.github-link:focus-visible {
+  outline: 2px solid #f395c5;
+  outline-offset: 3px;
+}
+
+
+
+
+
 
 
 
@@ -201,39 +229,43 @@ section {
 }
 
 .glow-text:hover,
-.glow-text:focus-visible,
-#resume-button:hover,
-#resume-button:focus-visible {
+.glow-text:focus-visible{
     text-shadow:
         0 0 10px #f085c7,
         0 0 20px #f085c7,
         0 0 30px #f085c7;
 }
 
+
 /* projects */
 .project-list {
-    list-style: none;
+    list-style-type: none;
     padding: 0;
+    
+    
 }
 
 .project-link {
     font-family: 'Menlo', 'Courier New', monospace;
     font-size: 1.1rem;
-    display: inline-block;
     padding: 6px 0;
-    text-decoration: none;
+    
 }
+
 
 /* mobile */
 @media (max-width: 700px) {
     .nav {
         flex-wrap: wrap;
+        justify-content: center;
         gap: 8px;
         padding: 16px;
     }
 
     .nav #contact-list {
         gap: 14px;
+        justify-content: center;
+        
     }
 
     .split-container {
