@@ -53,6 +53,69 @@ if ('scrollRestoration' in history) {
 })();
 
 
+document.addEventListener('DOMContentLoaded', () => {
+  const subNav = document.querySelector('.sub-nav');
+  const hero = document.querySelector('.split-container');
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.sub-nav a');
+
+  // 1. Show vertical left navigation only after scrolling past the hero screen
+  if (subNav && hero) {
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        subNav.classList.toggle('is-visible', !entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+    heroObserver.observe(hero);
+  }
+
+  // 2. Scroll-spy: highlight the link corresponding to the section currently in view
+  const setActiveLink = (id) => {
+    navLinks.forEach((link) => {
+      const isMatch = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  if (sections.length && navLinks.length) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveLink(entry.target.id);
+          }
+        });
+      },
+      {
+        // Triggers when a section crosses the upper-middle band of the viewport
+        rootMargin: '-25% 0px -60% 0px',
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  // 3. Ensure the bottom-most section ("projects") activates when scrolled to the bottom
+  window.addEventListener(
+    'scroll',
+    () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20;
+      if (nearBottom && sections.length) {
+        setActiveLink(sections[sections.length - 1].id);
+      }
+    },
+    { passive: true }
+  );
+});
+
 
 
 
