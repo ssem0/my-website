@@ -227,6 +227,11 @@ section li {
     0 0 20px rgba(240, 133, 199, 0.25);
 }
 
+
+
+
+
+
 /* Sections */
 section {
   position: relative;
@@ -242,6 +247,12 @@ section {
     padding: 10vh 24px;
   }
 }
+
+
+
+
+
+
 
 /* Education */
 .edu-item {
@@ -292,6 +303,11 @@ section {
   border-color: #ea95bf;
   transform: translateY(-1px);
 }
+
+
+
+
+
 
 /* Projects */
 .project-list {
